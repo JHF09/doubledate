@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubble Date - A Novel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 150, 136, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header {
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(233, 69, 96, 0.3);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #00bcd4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #00bcd4;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .concept-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(233, 69, 96, 0.4);
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            animation: slideInLeft 0.8s ease-out 0.4s backwards;
+        }
+
+        .concept-box h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #ff6b9d;
+            font-weight: 400;
+        }
+
+        .concept-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #b0b0b0;
+        }
+
+        .characters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            animation: fadeIn 0.8s ease-out 0.6s backwards;
+        }
+
+        .character-card {
+            background: rgba(0, 150, 136, 0.1);
+            border-left: 4px solid #00bcd4;
+            padding: 25px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .character-card:hover {
+            background: rgba(0, 150, 136, 0.2);
+            transform: translateX(10px);
+            border-left-color: #ff6b9d;
+        }
+
+        .character-card h3 {
+            color: #00bcd4;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+            font-weight: 400;
+        }
+
+        .character-card p {
+            color: #a0a0a0;
+            font-size: 0.95em;
+        }
+
+        .theme-box {
+            background: rgba(233, 69, 96, 0.1);
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+            animation: slideInRight 0.8s ease-out 0.8s backwards;
+        }
+
+        .theme-box h2 {
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            font-weight: 400;
+        }
+
+        .theme-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .theme-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #b0b0b0;
+        }
+
+        .theme-box li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #00bcd4;
+            font-size: 1.2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            border-top: 1px solid rgba(233, 69, 96, 0.2);
+            margin-top: 60px;
+            font-size: 0.9em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5em;
+                letter-spacing: 2px;
+            }
+
+            .concept-box {
+                padding: 25px;
+            }
+
+            .concept-box h2 {
+                font-size: 1.5em;
+            }
+
+            .characters {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DUBBLE DATE</h1>
+        <p class="tagline">Where intentions cross and connections blur</p>
+    </header>
+
+    <main>
+        <div class="concept-box">
+            <h2>The Premise</h2>
+            <p>
+                A chance message. A mistaken connection. What begins as a simple misunderstanding spirals into something far more complex. 
+                When a guy suddenly receives a girl's number and they fall into conversation as if they've known each other forever, 
+                neither realizes the web of intentions tangled between them. She was meant for his brother. His sister orchestrated it all. 
+                But as they navigate the blur between who meant what and why, something unexpected emerges—a story serious enough to matter, 
+                genuine enough to tell.
+            </p>
+        </div>
+
+        <div class="characters">
+            <div class="character-card">
+                <h3>The Guy</h3>
+                <p>Unknowingly at the center of a sister's plan, trying to understand why a stranger feels so familiar.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Girl</h3>
+                <p>Caught between who she thought she was reaching for and who she's actually connecting with.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Brother</h3>
+                <p>The intended target, a force felt more than seen in this tangled dynamic.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Sister</h3>
+                <p>The architect of connections, pulling strings in a game whose rules she doesn't fully control.</p>
+            </div>
+        </div>
+
+        <div class="theme-box">
+            <h2>Themes & Essence</h2>
+            <ul>
+                <li>Mistaken identity meets unexpected connection</li>
+                <li>The blur between intention and reality</li>
+                <li>Relationships forged in complexity</li>
+                <li>Moments both light and serious</li>
+                <li>What happens when plans collide with fate</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>A novel concept worth exploring. © 2026</p>
+    </footer>
+</body>
+</html>
